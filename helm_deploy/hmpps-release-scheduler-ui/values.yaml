@@ -72,6 +72,8 @@ generic-service:
     groups:
       - digital_staff_and_mojo
       - moj_cloud_platform
+      - prisons
+      - private_prisons
 
   # NOTE: Removing ALL allowlist groups will make the application accessible from the internet.
   #       If you are intending to do this, please ensure you uncomment the 'modsecurity_enabled=true'
