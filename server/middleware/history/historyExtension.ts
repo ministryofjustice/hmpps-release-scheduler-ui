@@ -8,7 +8,7 @@ export const historyExtension: Extension & {
 
   parse(parser, nodes, lexer) {
     const sumNode = parser.nextToken()
-    parser.advanceAfterBlockEnd(sumNode.value)
+    parser.advanceAfterBlockEnd(sumNode?.value as string)
 
     const bodyNode = parser.parseUntilBlocks('history', 'endAddHistory')
     let historyBody = null

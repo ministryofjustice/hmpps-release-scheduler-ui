@@ -26,8 +26,17 @@ export default class CustomRestClient extends RestClient {
     logger: Logger | Console,
     authenticationClient?: AuthenticationClient | undefined,
     private readonly audited: boolean = false,
-    private readonly retryHandler:
-      ((retry?: boolean) => (err: Error, res: SuperAgentResponse) => boolean | undefined) | undefined = undefined,
+    private readonly retryHandler: (retry: boolean) => (err: Error, res: SuperAgentResponse) => boolean | undefined = (
+        retry: boolean = true,
+      ) =>
+      (err: Error, res: SuperAgentResponse) => {
+        if (!retry) return false
+        if (err) return true
+        if (res?.statusCode) {
+          return res.statusCode >= 500
+        }
+        return undefined
+      },
   ) {
     super(name, config, logger, authenticationClient)
   }
@@ -41,7 +50,7 @@ export default class CustomRestClient extends RestClient {
     return {
       ...apiRequest,
       headers,
-      ...(this.retryHandler ? { retryHandler: this.retryHandler } : {}),
+      retryHandler: this.retryHandler,
     } as Request<SuperAgentResponse, ErrorData> // cast to SuperAgentResponse to work around typecheck bug
   }
 
