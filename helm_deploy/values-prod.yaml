@@ -17,4 +17,4 @@ generic-service:
     EXTERNAL_MOVEMENTS_URL: "https://external-movements.hmpps.service.justice.gov.uk"
     RELEASE_SCHEDULER_API_URL: "https://release-scheduler-api.hmpps.service.justice.gov.uk"
     SENTRY_ENVIRONMENT: PRODUCTION
-    AUDIT_ENABLED: "false"
+    AUDIT_ENABLED: "true"

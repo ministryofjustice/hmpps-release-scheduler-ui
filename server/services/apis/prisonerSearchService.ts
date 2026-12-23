@@ -1,4 +1,3 @@
-import { Response as SuperAgentResponse } from 'superagent'
 import type { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import { PermissionsService } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import { HmppsUser } from '@ministryofjustice/hmpps-prison-permissions-lib/dist/types/internal/user/HmppsUser'
@@ -20,14 +19,6 @@ export default class PrisonerSearchApiService {
       logger,
       authenticationClient,
       false,
-      (retry?: boolean) => (err: Error, res: SuperAgentResponse) => {
-        if (!retry) return false
-        if (err) return true
-        if (res?.statusCode) {
-          return res.statusCode >= 500
-        }
-        return undefined
-      },
     )
   }
 
